@@ -8,10 +8,17 @@ export interface SpeechLine {
   speaker: string | undefined;
 }
 
+/** Quien dice las réplicas del explorador (tanda 0 de los textos, R4): en los datos, empiezan por «—». */
+export const EXPLORER = 'explorador';
+
+/** Las comillas con que abre lo que alguien dice, en español y en inglés. */
+const QUOTES = ['«', '"', '“'];
+
 export function speechLines(paragraphs: readonly string[], speaker: string): SpeechLine[] {
   return paragraphs.map((paragraph) => {
     const text = paragraph.trim();
-    return { text, speaker: text.startsWith('«') ? speaker : undefined };
+    if (text.startsWith('—')) return { text: text.slice(1).trim(), speaker: EXPLORER };
+    return { text, speaker: QUOTES.some((quote) => text.startsWith(quote)) ? speaker : undefined };
   });
 }
 

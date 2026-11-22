@@ -4,21 +4,20 @@
     "mundo": "hogar",
     "tipo": "texto",
     "titulo": "Ficha de turnos de riego",
-    "borrador": true,
     "superficial": {
       "texto": [
-        "Una ficha de barro cocido, de las primeras que el Instituto aprendió a leer. La Maestra la deja siempre a mano para los alumnos nuevos.",
-        "«Turnos de riego del cuarto creciente: los Aren, al alba. Los Tolu, a media mañana. Los Imre, al caer el sol».",
-        "Junto a cada turno, la misma marca pequeña, repetida."
+        "Una ficha de barro cocido, gastada en las esquinas de tanto pasar de mano en mano. Es la primera que el Instituto aprendió a leer entera.",
+        "«Turnos de riego del cuarto creciente. Los Aren, al alba. Los Tolu, a media mañana. Los Imre, al caer el sol».",
+        "Junto a cada turno se repite la misma marca pequeña: un anillo."
       ],
       "hechos": ["partida.vida_normal"]
     },
     "profunda": {
       "requiere": ["deuda.relojes_se_separan"],
       "texto": [
-        "Ahora reconoces la marca pequeña: es la de las Puertas.",
-        "«Al alba, el riego; y luego, la Puerta». Cruzaban para ir a trabajar, para volver a comer, para visitar a alguien.",
-        "Cada riego, un viaje. Cada viaje, un poco más de deuda."
+        "Ahora reconozco el anillo: es el de las Puertas.",
+        "Regaban al alba y luego cruzaban. Para ir a trabajar, para volver a comer, para ver a alguien.",
+        "Cada riego, un viaje. Y cada viaje sumaba un poco más a la cuenta."
       ],
       "hechos": ["deuda.uso_diario"]
     }
@@ -28,19 +27,18 @@
     "mundo": "hogar",
     "tipo": "objeto",
     "titulo": "Fragmentos de bordes curvos",
-    "borrador": true,
     "superficial": {
       "texto": [
-        "Dos piedras talladas, de dos llegadas distintas. Las dos tienen un borde liso y curvo, como si alguien hubiera sacado con una cuchara un trozo de esfera.",
-        "La cartela dice: «Corte de origen desconocido. Ninguna herramienta conocida lo deja así»."
+        "Dos piedras talladas que llegaron con años de diferencia, puestas una al lado de la otra. Las dos tienen un borde liso y curvo, como si alguien hubiera sacado con una cuchara un trozo de esfera.",
+        "La cartela dice: «Corte de origen desconocido. Ninguna herramienta nuestra deja un borde así. No está pulido: está cortado»."
       ],
       "hechos": ["casa.fragmentos_curvos"]
     },
     "profunda": {
       "requiere": ["deuda.filtraciones"],
       "texto": [
-        "No son ruinas rotas. Son mordidas: el espacio de allá, arrancado en esferas perfectas por los gusanos pequeños que se abren cuando la deuda gotea.",
-        "Cada borde curvo es la huella de una boca que se abrió un instante."
+        "No son ruinas rotas: son mordidas, como las del suelo de Cicatriz pero en pequeño.",
+        "Cada borde curvo es la huella de una boca que se abrió un instante y se llevó lo que tenía alrededor."
       ],
       "hechos": ["casa.bordes_son_mordidas"]
     }
@@ -50,19 +48,18 @@
     "mundo": "hogar",
     "tipo": "objeto",
     "titulo": "El símbolo partido",
-    "borrador": true,
     "superficial": {
       "texto": [
-        "Una losa clara con la mitad de abajo de un anillo de rayas, como las de un reloj, cortado por arriba en curva.",
-        "Nadie en el Instituto sabe qué significa. La Maestra dice que lo importante es lo que falta."
+        "Una losa clara con un dibujo partido: la mitad de abajo de dos anillos y una raya entre ellos. Por arriba, el corte curvo se lo lleva todo.",
+        "Debajo, una nota de la Maestra: «No sabemos qué es. Fijaos en lo que falta: suele decir más que lo que queda»."
       ],
       "hechos": ["casa.simbolo_partido"]
     },
     "profunda": {
       "requiere": ["casa.fragmentos_de_aqui"],
       "texto": [
-        "La otra mitad sigue allí, en la pared de una mordida de Cicatriz. Encajan raya con raya.",
-        "Esta piedra no viajó: se la arrancaron al mundo donde nace el agujero negro."
+        "La otra mitad está en Cicatriz, en la pared de una mordida. Encajan raya con raya.",
+        "Esta piedra no la tiró nadie: se la arrancaron al mundo donde nace el agujero negro."
       ],
       "hechos": ["casa.simbolo_encaja"]
     }
@@ -72,20 +69,19 @@
     "mundo": "hogar",
     "tipo": "texto",
     "titulo": "Informe incompleto sobre la deuda",
-    "borrador": true,
     "superficial": {
       "texto": [
-        "Informe del Instituto, sin terminar: la traducción de una placa técnica de los Ausentes.",
-        "«Cada paso deja una deuda que…». Lo demás está roto.",
-        "Al margen, con letra de la Directora: «Coste de energía. Se compensa con el generador de la sala de pruebas: el Motor la sacará de la garganta de la Puerta Mayor»."
+        "Un informe del Instituto, sin terminar: la traducción de una placa técnica de los Ausentes.",
+        "«Cada paso deja una deuda que…». El resto de la placa no llegó: el borde curvo cortó la frase.",
+        "Al margen, con la letra de la Directora: «Es un coste de energía. Lo compensará el generador: el Motor la sacará de la garganta de la Puerta Mayor»."
       ],
       "hechos": ["deuda.coste_energia", "casa.motor_energia"]
     },
     "profunda": {
       "requiere": ["deuda.relojes_se_separan"],
       "texto": [
-        "No era energía. La deuda es de tiempo: cada paso separa un poco más los relojes de las dos bocas.",
-        "El margen sigue diciendo «se compensa». Nadie en casa sabe todavía con qué."
+        "No era energía. Era tiempo: cada paso separa un poco más los relojes de las dos bocas.",
+        "Y la Directora quiere sacar la energía justo de ahí, de la garganta."
       ],
       "hechos": ["deuda.es_de_tiempo"]
     }
@@ -95,19 +91,19 @@
     "mundo": "hogar",
     "tipo": "objeto",
     "titulo": "La mesa de la Puerta pequeña",
-    "borrador": true,
     "superficial": {
       "texto": [
-        "En la mesa del taller, un anillo de latón del tamaño de una mano, sujeto con pinzas y lleno de cables. A su lado, una pila de hojas: «Prueba menor 3: el anillo se abrió once segundos. Sin incidentes».",
-        "En la pizarra, rodeado tres veces: «Prueba mayor, dentro de cuarenta días»."
+        "En la mesa del taller hay un anillo de latón del tamaño de una mano, sujeto con pinzas y lleno de cables. Al lado, un cuaderno de pruebas: «Prueba menor 3. El anillo se abre once segundos. Sin incidentes».",
+        "Debajo, con otra letra: «Sin incidentes que sepamos».",
+        "En la pizarra, con la letra de la Directora: «Puerta Mayor: faltan el aro de arriba, el generador y la mitad del suelo. Paciencia»."
       ],
       "hechos": ["casa.pruebas_menores"]
     },
     "profunda": {
       "requiere": ["deuda.es_de_tiempo"],
       "texto": [
-        "Están reconstruyendo una Puerta con los planos que llegaron a trozos, y les falta justo la pieza que la mantiene estable.",
-        "Cuarenta días. Ese es el tiempo que tienes para volver."
+        "Están levantando una Puerta con piezas que llegaron a trozos, y les falta justo la que la mantiene estable.",
+        "El día que la enciendan, se conectará con todo lo que hay allí. Tengo que llegar antes."
       ],
       "hechos": ["casa.prueba_plazo"]
     }
@@ -117,22 +113,29 @@
     "mundo": "hogar",
     "tipo": "charla",
     "titulo": "La Directora",
-    "borrador": true,
     "superficial": {
       "texto": [
-        "La Directora te espera en el Motor, al pie de la Puerta Mayor, mirando la Luna por encima de la colina del Instituto.",
-        "«Ayer apareció allí el fragmento más grande de todos, clavado en el suelo. Pero no te enviaré con las manos vacías: para entenderlo hay que compararlo con una pieza pequeña, y la única que queda suelta la dejó el primer Albatros en una isla, al oeste, más allá del mar».",
-        "«Sigue las boyas con farol de la costa. Tráeme esa pieza y será tu primer vuelo oficial».",
-        "Habla de la prueba mayor como otros hablan de un hijo. Lleva años preparándola: es la que va a saludar a quienes dejaron todo esto."
+        "La Directora está al pie de la Puerta Mayor, con un plano enrollado bajo el brazo y los filamentos encendidos.",
+        "«La Maestra ya te habrá contado lo de la Luna. Lo que quizá no te ha contado es para qué sirve todo esto».",
+        "Señala el anillo a medio hacer, más alto que el Instituto. Hay andamios hasta arriba y la mitad de las piezas siguen en el suelo.",
+        "«La Puerta Mayor. Con lo que tenemos, que es poco y a trozos, aún tardaremos años en terminarla. Espero estar viva para entonces».",
+        "«Pero el día que se encienda abriremos paso hasta ellos. Si están vivos, la primera palabra será nuestra».",
+        "Habla de la Puerta como otros hablan de un hijo.",
+        "— «¿Y si no quieren visitas?».",
+        "«Entonces nos lo dirán, y lo entenderemos, porque sabemos leerlos. Para eso te formamos».",
+        "«Pero a la Luna no va nadie sin un vuelo de práctica, ni siquiera quien mejor lee. Ve a la isla del primer Albatros, al oeste, más allá del mar, y vuelve. Sigue las boyas con farol».",
+        "«Tu abuelo dejó allí una piedra de bordes curvos. Si la traes, sabré que sabes posarte y volver con algo en el relicario»."
       ],
       "hechos": ["casa.directora_dirige"]
     },
     "profunda": {
       "requiere": ["casa.fragmento_isla"],
       "texto": [
-        "La Directora gira la pieza entre los dedos, con los filamentos encendidos. El borde curvo encaja con lo que le contaron de la Luna.",
-        "«Es lo que esperaba. Ahora sí: ve a la Luna, mira el fragmento grande y vuelve a contármelo. El Albatros II está listo y el hangar, abierto».",
-        "Si alguien tiene que oír la verdad, es ella. Y es quien menos querrá oírla."
+        "La Directora gira la piedra del abuelo entre los dedos.",
+        "«El mismo borde que dicen que tiene el de la Luna. Cortado, no roto».",
+        "«Has volado, te has posado y has vuelto. Es todo lo que pido. El Albatros II es tuyo: ve a la Luna, lee el fragmento y vuelve a contármelo».",
+        "— «¿Y la piedra?».",
+        "«Se queda en el Instituto hasta que vuelvas. Tu abuelo puede esperar un día más»."
       ],
       "hechos": ["casa.mision_luna"]
     }
@@ -142,13 +145,18 @@
     "mundo": "hogar",
     "tipo": "charla",
     "titulo": "La Maestra",
-    "borrador": true,
     "superficial": {
       "texto": [
-        "«¿Ya has leído la ficha de riego? Empieza siempre por ahí: lo de todos los días es lo que mejor se entiende».",
-        "«Leemos su lengua desde hace años y todavía no sabemos cómo se reían. Eso no viene en ninguna piedra».",
-        "«La Directora no te dejará volar a la Luna sin una pieza para comparar. El primer Albatros se perdió al oeste, más allá del mar, y su piloto dejó en una isla una piedra pequeña de bordes curvos».",
-        "«Pídele la nave a la mecánica del hangar, tráeme esa piedra a la Directora y ella te dará la misión. Y vuelve a contármelo todo, ¿eh?»."
+        "«Ahí estás, Chispa. Siéntate un momento. Antes de que te vayas quiero contarte las cosas como son, no como salen en los carteles».",
+        "— «¿Tan mal están?».",
+        "«Están a medias, que es peor. Hace más de veinte años empezaron a aparecer piedras talladas: en los huertos, en el fondo del mar, en el tejado de alguien. Nadie las vio caer. Un día no estaban y al siguiente, sí».",
+        "«Este Instituto se fundó para guardarlas y leerlas. Tardamos años en entender que aquello eran letras. Hoy leemos sus fichas, sus avisos, hasta sus listas de la compra. A quienes las escribieron los llamamos los Ausentes, porque es lo único seguro que sabemos de ellos: que no están».",
+        "— «¿Y siguen vivos?».",
+        "«Es lo que todos queremos saber. La Directora cree que sí, y por eso construye su Puerta: para saludarlos. Yo prefiero leer primero y saludar después».",
+        "«Ayer apareció en la Luna el fragmento más grande que hemos visto nunca, clavado en el suelo como un mojón. Alguien tiene que leerlo allí mismo, antes de moverlo. De todos los que han pasado por esta aula, eres quien mejor lee su lengua. Por eso vas tú».",
+        "— «Creía que era por mi buena letra».",
+        "«Tu letra es un desastre. Por eso te he hecho un cuaderno con hojas de sobra».",
+        "«Antes de irte, lee conmigo la primera ficha que aprendimos a leer. Despacio: lo que no entiendes también es información»."
       ],
       "hechos": []
     }
@@ -158,11 +166,11 @@
     "mundo": "hogar",
     "tipo": "charla",
     "titulo": "El técnico del taller",
-    "borrador": true,
     "superficial": {
       "texto": [
-        "«El anillo pequeño ya aguanta abierto once segundos seguidos. ¡Once!».",
-        "«La Directora dice que en la prueba mayor saludaremos a quien hizo todo esto. Yo solo pido que no se nos funda el soporte»."
+        "«El anillo pequeño ya aguanta abierto once segundos seguidos. ¡Once! El mes pasado no pasaba de tres».",
+        "— «¿Y la grande?».",
+        "«¿La Mayor? A este paso la encenderemos de viejos. Yo solo pido que no se nos funda el soporte antes»."
       ],
       "hechos": []
     }
@@ -172,13 +180,12 @@
     "mundo": "hogar",
     "tipo": "charla",
     "titulo": "La mecánica del hangar",
-    "borrador": true,
     "superficial": {
       "texto": [
-        "«El Albatros II está listo: depósitos llenos y el relicario vacío, esperando tu fragmento».",
-        "«Sube con F, junto a la escotilla. Ahí dentro el tablero te señala el destino él solo; si todo da vueltas, Z lo estabiliza, y X frena. Para posarte, baja despacio».",
-        "«La isla del primer Albatros está al oeste, más allá del mar. Sigue las boyas con farol».",
-        "«Y no la rayes. Es la única que tenemos»."
+        "«El Albatros II está a punto: depósitos llenos y el relicario vacío, esperando lo que traigas».",
+        "— «¿Es difícil?».",
+        "«Volar, no. Posarse, un poco. Baja despacio y no tengas prisa por tocar el suelo».",
+        "«Y no me la rayes: es la única que tenemos»."
       ],
       "hechos": []
     }
@@ -188,11 +195,11 @@
     "mundo": "hogar",
     "tipo": "charla",
     "titulo": "El vecino del pozo",
-    "borrador": true,
     "superficial": {
       "texto": [
-        "«Dicen que ayer cayó otra piedra de esas en la Luna. Más grande que una casa».",
-        "«Mi abuelo encontró una en el huerto, de las primeras. La usaba para sujetar la puerta. Ahora está en una vitrina»."
+        "«Dicen que lo de la Luna es más grande que una casa».",
+        "— «Ya lo veré».",
+        "«Pues mira bien si tiene puerta. Lo que es tan grande suele tenerla»."
       ],
       "hechos": []
     }
@@ -216,10 +223,11 @@
     "mundo": "hogar",
     "tipo": "charla",
     "titulo": "Una cría",
-    "borrador": true,
     "superficial": {
       "texto": [
-        "«¿Me traerás una piedra de la Luna? ¡Una pequeña! Prometo no enseñársela a nadie»."
+        "«¿Es verdad que en la Luna casi no pesas?».",
+        "— «Eso dicen».",
+        "«Pues tráeme un poco de eso»."
       ],
       "hechos": []
     }
@@ -229,10 +237,11 @@
     "mundo": "hogar",
     "tipo": "charla",
     "titulo": "El pescador",
-    "borrador": true,
     "superficial": {
       "texto": [
-        "«El mar está quieto como nunca. Mi abuela decía que, cuando el mar se calla, algo grande está escuchando»."
+        "«El mar está quieto como nunca. Mi abuela decía que, cuando el mar se calla, es que algo grande está escuchando».",
+        "— «¿Y qué escucha?».",
+        "«Eso nunca lo dijo. Era su manera de mandarnos a dormir»."
       ],
       "hechos": []
     }
@@ -242,11 +251,11 @@
     "mundo": "hogar",
     "tipo": "charla",
     "titulo": "La vecina del árbol",
-    "borrador": true,
     "superficial": {
       "texto": [
-        "«Hoy todo el mundo ha salido a la plaza para verte despegar. Disimula, que si no se ponen nerviosos».",
-        "«Ah, y la Maestra te anda buscando: está en su aula, en lo alto de la colina del Instituto, siguiendo el camino de losas»."
+        "«¡Mira quién baja! Disimula, que como te vean todos juntos se ponen a aplaudir».",
+        "— «Demasiado tarde».",
+        "«La Maestra ha bajado dos veces a preguntar por ti. Sube por el camino de losas, que al final va a gastar los escalones»."
       ],
       "hechos": []
     }
@@ -273,12 +282,11 @@
     "mundo": "hogar",
     "tipo": "objeto",
     "titulo": "El plano del primer Albatros",
-    "borrador": true,
     "ambiente": true,
     "superficial": {
       "texto": [
         "Un plano azul clavado en la pared: una nave redonda, más pequeña que la del hangar. Arriba pone «Albatros».",
-        "Debajo, a lápiz: «Se perdió en la prueba de altura, hacia el oeste, más allá del mar. Nadie salió herido. Nadie fue a buscarlo».",
+        "Debajo, a lápiz: «Se perdió en la prueba de altura, hacia el oeste, más allá del mar. Al piloto lo trajeron en barca. A la nave no fue a buscarla nadie».",
         "Y con otra letra, más nueva: «Por eso la de ahora se llama segunda»."
       ],
       "hechos": []
@@ -289,13 +297,12 @@
     "mundo": "hogar",
     "tipo": "texto",
     "titulo": "La guarida",
-    "borrador": true,
     "ambiente": true,
     "superficial": {
       "texto": [
-        "Bajo la lona, dibujos a carbón: la Luna, unas estrellas, una nave con un farol. Hay más dibujos que sitio.",
+        "Bajo la lona hay dibujos a carbón: la Luna, unas estrellas, una nave con un farol. Hay más dibujos que sitio.",
         "En una tabla, con letra de crío: «Club de los que miran arriba. Regla única: no se cuenta a los mayores».",
-        "Uno de los nombres de la lista está rodeado dos veces. Es el tuyo."
+        "Uno de los nombres de la lista está rodeado dos veces: «Chispa». Lo rodeé yo. Tenía siete años."
       ],
       "hechos": []
     }
@@ -369,14 +376,14 @@
     "mundo": "hogar",
     "tipo": "texto",
     "titulo": "El cuaderno de a bordo del Albatros",
-    "borrador": true,
     "ambiente": true,
     "superficial": {
       "texto": [
-        "Las hojas están hinchadas de humedad, pero la tinta aguanta.",
+        "Las hojas están hinchadas de humedad, pero la tinta aguanta. La letra es la del abuelo, más joven y más derecha.",
         "«Prueba de altura. Al subir, el farol del mástil se apagó y el viento me llevó hacia el oeste. Bajé de noche en una isla donde las plantas dan luz».",
+        "«La piedra de casa iba en el relicario, para la suerte. La nave no ha aguantado; la piedra, sí».",
         "«Me quedo aquí hasta que vengan. Hay agua, y la noche es bonita».",
-        "La última hoja: «Han venido. Me voy. Dejo el cuaderno por si otro se pierde: que sepa que esto también es casa»."
+        "La última hoja: «Han venido. La nave se queda. Dejo el cuaderno por si otro se pierde: que sepa que esto también es casa»."
       ],
       "hechos": []
     }
@@ -386,20 +393,19 @@
     "mundo": "hogar",
     "tipo": "objeto",
     "titulo": "La piedra del primer Albatros",
-    "borrador": true,
     "superficial": {
       "texto": [
-        "Junto al casco partido, clavada de canto en la arena y medio cubierta de musgo, una losa clara del tamaño de una puerta pequeña. Es la pieza que el piloto dejó.",
-        "Tiene un borde liso y curvo, como las piedras de las vitrinas del Instituto, y en la cara, tres muescas y un aro de marcas de reloj, casi borradas.",
-        "Es ligera. La envuelves en tu bufanda y la subes a la nave: la Directora la espera."
+        "Junto al casco partido del primer Albatros, medio cubierta de musgo, hay una piedra clara del tamaño de un pan. Una de sus caras está gastada y lisa: la que rozaba el suelo cuando sujetaba la puerta de casa.",
+        "Tiene un borde liso y curvo, como las piedras de las vitrinas, y en la otra cara, tres muescas y un aro de marcas de reloj, casi borradas.",
+        "La envuelvo en la bufanda y la subo a la nave. Esta vuelve a casa."
       ],
       "hechos": ["casa.fragmento_isla"]
     },
     "profunda": {
       "requiere": ["casa.bordes_son_mordidas"],
       "texto": [
-        "Ahora ves la mordida entera: el borde no se rompió, lo arrancaron en una esfera perfecta, y la esfera sigue ahí, en algún lado.",
-        "Esta piedra tampoco viajó sola. Salió de otra parte, igual que las de las vitrinas."
+        "Ahora veo la mordida entera: el borde no se rompió, lo arrancaron en una esfera perfecta.",
+        "Esta piedra tampoco viajó sola. Salió de allí, igual que las de las vitrinas."
       ],
       "hechos": ["casa.fragmentos_de_aqui"]
     }
@@ -409,12 +415,11 @@
     "mundo": "hogar",
     "tipo": "objeto",
     "titulo": "La placa de la primera piedra",
-    "borrador": true,
     "ambiente": true,
     "superficial": {
       "texto": [
         "Un corro de piedras de musgo alrededor de un hoyo poco hondo, de borde liso y curvo.",
-        "«Aquí apareció la primera piedra de los que no están, hace doscientos inviernos. Nadie la vio caer: una mañana, estaba».",
+        "«Aquí apareció la primera piedra de los que no están, hace veintitrés inviernos. Nadie la vio caer: una mañana, estaba».",
         "«Se la llevaron al Instituto. El hoyo nos lo quedamos nosotros»."
       ],
       "hechos": []
@@ -440,10 +445,11 @@
     "mundo": "hogar",
     "tipo": "charla",
     "titulo": "La astrónoma",
-    "borrador": true,
     "superficial": {
       "texto": [
-        "«Visita. Hacía años. ¿Te manda la Directora? No, ya veo que no: a ti te ha traído la curiosidad».",
+        "«Visita. Hacía años. ¿Te manda la Directora?».",
+        "— «No. Solo vine a mirar».",
+        "«Ya decía yo. A ti te ha traído la curiosidad, que es mejor guía».",
         "«Cuarenta años mirando el cielo y nunca he visto caer una de esas piedras. No caen. Aparecen, como quien deja algo en la puerta de otro».",
         "«Vuelve a contármelo, si algún día lo sabes»."
       ],
@@ -470,12 +476,11 @@
     "mundo": "hogar",
     "tipo": "texto",
     "titulo": "El cartel del Motor",
-    "borrador": true,
     "ambiente": true,
     "superficial": {
       "texto": [
         "Un cartel de madera clavado en un poste junto a la caseta de mando, con letras grandes pintadas a mano: «El Motor dará luz a toda la ciudad».",
-        "Debajo, más pequeño: «Mientras dure la obra, no pasen del aro. Gracias por la paciencia».",
+        "Debajo, más pequeño: «Mientras dure la obra, no pasen del aro. Inauguración: cuando esté lista. Gracias por la paciencia».",
         "A un lado, alguien ha dibujado una bombilla con rayos y, debajo, un Ool pequeño con los brazos en alto."
       ],
       "hechos": []

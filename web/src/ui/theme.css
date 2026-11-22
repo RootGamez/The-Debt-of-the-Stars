@@ -606,6 +606,10 @@ body {
 .reader-strip .reader-text.is-past {
   display: none;
 }
+.reader-strip.is-explorer .reader-title,
+.reader-strip.is-explorer .reader-text {
+  font-family: var(--f-hand);
+}
 .reader-strip.is-narration .reader-text {
   font-style: italic;
   color: rgb(var(--ink-rgb) / 88%);

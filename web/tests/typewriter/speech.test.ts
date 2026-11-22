@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadClues } from '../../src/data/pistas';
-import { portraitOf, speechLines, voicePitch } from '../../src/typewriter/speech';
+import { EXPLORER, portraitOf, speechLines, voicePitch } from '../../src/typewriter/speech';
 
 describe('who says each line of a talk', () => {
   it('gives the lines in «» to the speaker and the rest to the narration', () => {
@@ -13,6 +13,30 @@ describe('who says each line of a talk', () => {
       { text: 'La Directora te espera junto a la ventana.', speaker: undefined },
       { text: '«Quiero que lo veas tú».', speaker: 'La Directora' },
       { text: '«Ve».', speaker: 'La Directora' },
+    ]);
+  });
+
+  it('gives the lines that open with a dash to the explorer, without the dash', () => {
+    const lines = speechLines(
+      ['«¿Todo el mundo?».', '— «Demasiado tarde».', '—«Sí».'],
+      'La vecina',
+    );
+
+    expect(lines).toEqual([
+      { text: '«¿Todo el mundo?».', speaker: 'La vecina' },
+      { text: '«Demasiado tarde».', speaker: EXPLORER },
+      { text: '«Sí».', speaker: EXPLORER },
+    ]);
+  });
+
+  it('also recognizes the English quotes as speech', () => {
+    const lines = speechLines(['"Too late."', '“Look.”', '— "Me."', 'She smiles.'], 'The neighbor');
+
+    expect(lines.map((line) => line.speaker)).toEqual([
+      'The neighbor',
+      'The neighbor',
+      EXPLORER,
+      undefined,
     ]);
   });
 

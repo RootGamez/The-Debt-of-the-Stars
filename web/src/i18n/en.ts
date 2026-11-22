@@ -4,6 +4,7 @@ export const EN: Readonly<Record<string, string>> = {
   // Configuración
   Configuración: 'Settings',
   Volver: 'Back',
+  Chispa: 'Spark',
   Idioma: 'Language',
   Accesibilidad: 'Accessibility',
   Juego: 'Game',
@@ -515,7 +516,9 @@ export const EN: Readonly<Record<string, string>> = {
     'The Albatross II is waiting on the hangar pad. Next to the hatch, press F to climb aboard; at the seat, press F to pilot',
   'El Albatros II espera en la plataforma del hangar. Junto a la escotilla, toca Subir; sentado en el asiento, toca Pilotar':
     'The Albatross II is waiting on the hangar pad. Next to the hatch, tap Board; at the seat, tap Pilot',
-  'Busca la pieza en la isla del primer Albatros': "Find the piece on the first Albatross's island",
+  'Trae la piedra del abuelo de la isla del oeste':
+    "Bring back Grandpa's stone from the island to the west",
+  'Habla con la Directora en el Motor': 'Talk to the Director at the Engine',
   Isla: 'Island',
   'Vuela al oeste, más allá del mar, siguiendo las boyas con farol. Ratón para apuntar · W avanzar · Espacio/C subir y bajar · X frena. Posa la nave con F y examina la pieza con E. Allí es de noche: L enciende la luz de tus antenas':
     'Fly west, beyond the sea, following the lantern buoys. Mouse to aim · W forward · Space/C up and down · X brakes. Land the ship, get out with F and examine the piece with E. It is night there: L turns on the light of your antennae',
@@ -523,7 +526,7 @@ export const EN: Readonly<Record<string, string>> = {
     'It is night here: press L to turn on the light of your antennae (L again turns it off)',
   'Vuela al oeste, más allá del mar, siguiendo las boyas con farol. Posa la nave, bájate y toca Examinar junto a la pieza':
     'Fly west, beyond the sea, following the lantern buoys. Land the ship, get out and tap Examine next to the piece',
-  'Lleva la pieza a la Directora': 'Take the piece to the Director',
+  'Lleva la piedra a la Directora': 'Take the stone to the Director',
   Directora: 'Director',
   'La Directora espera en el Motor, junto al mar, al este del Instituto. Vuela de vuelta y habla con ella con E':
     'The Director is waiting at the Engine, by the sea, east of the Institute. Fly back and talk to her with E',

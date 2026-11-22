@@ -5,6 +5,7 @@ import {
   MISSION_FACT,
   MOON_FRAGMENT_FACT,
   SHEET_FACT,
+  ERRAND_FACT,
   TASK_IDS,
   isLoopTask,
   taskIds,
@@ -25,13 +26,14 @@ const START: TaskState = {
 };
 
 describe('the tasks of the prologue', () => {
-  it('go in the order of the story: move, neighbor, teacher, ship, island, director, Moon, back to the ship', () => {
+  it('go in the order of the story: move, neighbor, teacher, director, ship, island, director, Moon, back to the ship', () => {
     expect(TASK_IDS).toEqual([
       'andar',
       'vecina',
       'maestra',
       'ficha',
       'registro',
+      'encargo',
       'mecanica',
       'nave',
       'isla',
@@ -55,14 +57,16 @@ describe('the tasks of the prologue', () => {
     s = { ...s, facts: new Set([SHEET_FACT]) };
     expect(tracker.update(s)).toBe('registro');
     s = { ...s, registryOpened: true };
+    expect(tracker.update(s)).toBe('encargo');
+    s = { ...s, facts: new Set([SHEET_FACT, ERRAND_FACT]) };
     expect(tracker.update(s)).toBe('mecanica');
     s = { ...s, opened: new Set([...s.opened, 'instituto.mecanica']) };
     expect(tracker.update(s)).toBe('nave');
     s = { ...s, piloting: true };
     expect(tracker.update(s)).toBe('isla');
-    s = { ...s, facts: new Set([SHEET_FACT, ISLAND_FACT]) };
+    s = { ...s, facts: new Set([SHEET_FACT, ERRAND_FACT, ISLAND_FACT]) };
     expect(tracker.update(s)).toBe('directora');
-    s = { ...s, facts: new Set([SHEET_FACT, ISLAND_FACT, MISSION_FACT]) };
+    s = { ...s, facts: new Set([SHEET_FACT, ERRAND_FACT, ISLAND_FACT, MISSION_FACT]) };
     expect(tracker.update(s)).toBe('luna');
     s = { ...s, piloting: false, onMoon: true };
     expect(tracker.update(s)).toBe('fragmento');
@@ -89,6 +93,7 @@ describe('the tasks of the prologue', () => {
       'maestra',
       'ficha',
       'registro',
+      'encargo',
       'mecanica',
       'nave',
     ]);
@@ -98,7 +103,7 @@ describe('the tasks of the prologue', () => {
     const tracker = new TaskTracker();
     tracker.update({ ...START, walked: 5 });
     const items = tracker.items(false);
-    expect(items.map((i) => i.done)).toEqual([true, ...Array<boolean>(11).fill(false)]);
+    expect(items.map((i) => i.done)).toEqual([true, ...Array<boolean>(12).fill(false)]);
     expect(items.filter((i) => i.current).map((i) => i.id)).toEqual(['vecina']);
     expect(items[1]?.hint).toBe(taskHint('vecina', false));
   });

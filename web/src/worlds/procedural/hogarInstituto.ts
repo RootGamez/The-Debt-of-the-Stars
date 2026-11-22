@@ -810,7 +810,7 @@ function workshop(b: HogarBuilder, f: Frame): void {
     );
   }
   b.source('instituto.mesa_puerta', 'objeto', f, [table[0], table[1], 1.05]);
-  // La pizarra: «Prueba mayor, dentro de cuarenta días», rodeado tres veces.
+  // La pizarra de la Directora: lo que aún falta de la Puerta Mayor (tanda 1 de los textos: ya no hay día 40).
   const board = 150 * DEG;
   const bp: Triple = [
     wx + Math.sin(board) * (radius - 0.3),

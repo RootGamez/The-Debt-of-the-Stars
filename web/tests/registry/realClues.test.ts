@@ -158,8 +158,8 @@ describe('the real clue data', () => {
   });
 
   it('has a readable draft text in every source: no skeleton is left (milestone T3)', () => {
-    // Todo texto es todavía un borrador para Anthony, pero ya se lee: ninguno queda como «[texto pendiente]».
-    expect(clues.sources.every((s) => s.draft)).toBe(true);
+    // Los textos aprobados por Anthony pierden la marca de borrador (docs/plan-textos-finales.md); los demás siguen
+    // siéndolo, pero ya se leen: ninguno queda como «[texto pendiente]».
     for (const source of clues.sources) {
       const paragraphs = [...source.surface.text, ...(source.deep?.text ?? [])];
       expect(paragraphs.length, source.id).toBeGreaterThan(0);

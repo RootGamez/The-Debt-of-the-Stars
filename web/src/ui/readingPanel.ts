@@ -5,7 +5,13 @@
 // segunda pasa; mantener pulsado acelera. Al final se escribe a mano lo anotado en el Registro. Diálogo accesible;
 // el contenido siempre entra como texto (nunca como HTML).
 import type { OpenReading } from '../reading/readingSession';
-import { portraitOf, speechLines, voicePitch, type SpeechLine } from '../typewriter/speech';
+import {
+  EXPLORER,
+  portraitOf,
+  speechLines,
+  voicePitch,
+  type SpeechLine,
+} from '../typewriter/speech';
 import { lettersPerSecond, type TextSettings } from '../typewriter/textPreferences';
 import { createInkWriter, inkLetters } from './ink';
 import { portraitSvg } from './portraits';
@@ -75,6 +81,8 @@ export function createReadingPanel(options: ReadingPanelOptions): ReadingPanel {
   let notes: HTMLElement | undefined;
   let close: HTMLButtonElement | undefined;
   let portrait: HTMLElement | undefined;
+  let titleLine: HTMLElement | undefined;
+  let titleText = '';
   let held = false;
   let holdTimer: number | undefined;
   /** El último toque fue largo: al soltar no avanza. */
@@ -108,7 +116,11 @@ export function createReadingPanel(options: ReadingPanelOptions): ReadingPanel {
       p.classList.toggle('is-past', k < next);
     });
     card.classList.toggle('is-narration', line.speaker === undefined);
-    portrait?.classList.add('is-talking');
+    // Las réplicas del explorador (R4): su apodo en lugar del nombre de la fuente y el retrato, callado.
+    const explorer = line.speaker === EXPLORER;
+    card.classList.toggle('is-explorer', explorer);
+    if (titleLine) titleLine.textContent = explorer ? t('Chispa') : titleText;
+    portrait?.classList.toggle('is-talking', !explorer);
     backdrop.classList.remove('is-ready');
     ink.write(target, line.text, {
       lettersPerSecond: speed(),
@@ -151,6 +163,8 @@ export function createReadingPanel(options: ReadingPanelOptions): ReadingPanel {
     const talk = reading.source.kind === 'charla';
     const title = element('h2', 'reader-title', reading.title);
     title.id = 'reader-title';
+    titleLine = title;
+    titleText = reading.title;
     backdrop.setAttribute('aria-labelledby', title.id);
     close = element('button', 'reader-close', label(lines.length <= 1));
     close.type = 'button';

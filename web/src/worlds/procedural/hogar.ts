@@ -2,7 +2,7 @@
 // Sustituye a hogar.glb con el mismo contrato (raíz con radio, gravedad y reloj, y ahora el mar; mallas COL_; marcas
 // SPAWN_, PARK_, INT_, ANIM_ y los Ool OOL_<quién> con su luz): un continente templado en la cara de día con el
 // Instituto en su colina (hogarInstituto.ts), la aldea y la ciudad (hogarTown.ts), el campo y la costa
-// (hogarFields.ts) y el Motor de la prueba mayor (hogarMotor.ts); en la cara de noche, islas con lo que solo encuentra
+// (hogarFields.ts) y el Motor de la Puerta Mayor (hogarMotor.ts); en la cara de noche, islas con lo que solo encuentra
 // quien se aleja (hogarSecrets.ts). El mismo mar y el mismo cielo de nubes que el Archivo. Las medidas, en
 // hogarShape.ts.
 import {

@@ -14,6 +14,7 @@ export type TaskId =
   | 'maestra'
   | 'ficha'
   | 'registro'
+  | 'encargo'
   | 'mecanica'
   | 'nave'
   | 'isla'
@@ -98,6 +99,8 @@ interface TaskDef {
 /** Hecho que da la Directora al encargar la misión, y el que da la pieza de la isla. */
 export const MISSION_FACT = 'casa.mision_luna';
 export const ISLAND_FACT = 'casa.fragmento_isla';
+/** Lo da la primera charla con la Directora: el encargo del vuelo de práctica (tanda 1 de los textos). */
+export const ERRAND_FACT = 'casa.directora_dirige';
 export const SHEET_FACT = 'partida.vida_normal';
 export const MOON_FRAGMENT_FACT = 'casa.fragmento_antiguo';
 /** Metros que hay que andar para dar por aprendido moverse. */
@@ -166,6 +169,22 @@ const PROLOGUE_DEFS: readonly TaskDef[] = [
     done: (s) => s.registryOpened,
   },
   {
+    // Tanda 1 de los textos (✅ Anthony, 2026-11-22): la Directora te manda primero a la isla, en un vuelo de práctica.
+    id: 'encargo',
+    title: t('Habla con la Directora en el Motor'),
+    label: t('Directora'),
+    hint: {
+      keys: t(
+        'La Directora te espera en el Motor, junto al mar, al este del Instituto. Acércate a quien quieras y pulsa E para hablar',
+      ),
+      touch: t(
+        'La Directora te espera en el Motor, junto al mar, al este del Instituto. Acércate a quien quieras y toca Hablar',
+      ),
+    },
+    target: { kind: 'source', id: 'instituto.directora' },
+    done: (s) => s.facts.has(ERRAND_FACT),
+  },
+  {
     id: 'mecanica',
     title: t('Pide la nave a la mecánica del hangar'),
     label: t('Mecánica'),
@@ -197,7 +216,7 @@ const PROLOGUE_DEFS: readonly TaskDef[] = [
   },
   {
     id: 'isla',
-    title: t('Busca la pieza en la isla del primer Albatros'),
+    title: t('Trae la piedra del abuelo de la isla del oeste'),
     label: t('Isla'),
     hint: {
       keys: t(
@@ -212,7 +231,7 @@ const PROLOGUE_DEFS: readonly TaskDef[] = [
   },
   {
     id: 'directora',
-    title: t('Lleva la pieza a la Directora'),
+    title: t('Lleva la piedra a la Directora'),
     label: t('Directora'),
     hint: {
       keys: t(
