@@ -70,7 +70,8 @@ test('the pendulums at 1, 3, 2, 5, 4 open the hatch and give what the beam teach
   await page.keyboard.press('KeyE');
   await expect(page.locator('.puzzle-title')).toHaveText('La viga de cobre');
   await closeReader(page);
-  const facts = await page.evaluate(() => window.__juego?.snapshot()?.registry.facts ?? []);
-  expect(facts).toContain('deuda.resonancia');
-  expect(facts).toContain('contrapeso.desafina');
+  // La foto del juego se toma una vez por fotograma: hay que esperarla.
+  await expect
+    .poll(() => page.evaluate(() => window.__juego?.snapshot()?.registry.facts ?? []))
+    .toEqual(expect.arrayContaining(['deuda.resonancia', 'contrapeso.desafina']));
 });

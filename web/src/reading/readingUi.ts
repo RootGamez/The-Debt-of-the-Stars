@@ -11,6 +11,7 @@ import { lookAlong } from '../physics/surfaceFrame';
 import type { Clues } from '../registry/clues';
 import {
   INTERACT_RANGE,
+  inSight,
   insideRadius,
   nearestInteractable,
   promptLabel,
@@ -171,7 +172,8 @@ export function createReadingUi(options: ReadingUiOptions): ReadingUi {
         if (distance === null) continue;
         const feet = above.addScaledVector(up, -distance);
         const eye = feet.clone().addScaledVector(up, EYE_HEIGHT);
-        if (eye.distanceTo(position) <= INTERACT_RANGE * TELEPORT_REACH) return feet;
+        const near = eye.distanceTo(position) <= INTERACT_RANGE * TELEPORT_REACH;
+        if (near && inSight(current.collision, eye, position)) return feet;
         fallback ??= feet;
       }
       side.applyAxisAngle(up, Math.PI / 2);
@@ -413,6 +415,9 @@ export function createReadingUi(options: ReadingUiOptions): ReadingUi {
     }
   }
 
+  /** Nada se lee ni se toca a través de una pared. */
+  const visible = (position: Vector3): boolean => inSight(current.collision, eye, position);
+
   function findTarget(): Interactable | undefined {
     available.length = 0;
     for (const item of current.interactables) {
@@ -421,7 +426,7 @@ export function createReadingUi(options: ReadingUiOptions): ReadingUi {
       }
     }
     camera.getWorldDirection(forward);
-    return canInteract() ? nearestInteractable(eye, forward, available) : undefined;
+    return canInteract() ? nearestInteractable(eye, forward, available, { visible }) : undefined;
   }
 
   function wantsMarker(id: string): boolean {

@@ -24,12 +24,22 @@ export const BLOCK_SIZE = { b1: 0.28, b2: 0.38, b3: 0.5 } as const;
 
 /** La Sala Cerrada: una cámara sellada en el pasillo de los cajones (marco: Y al este, X al sur). */
 export const CELL_AT = { lat: 0, lon: 178 } as const;
-export const CELL = { half: 2.8, end: 3.2, wall: 0.4, height: 3.7 } as const;
+// El largo (`end`) deja entera dentro la esfera de gusano del anillo de vuelta: si no, asoma por la pared.
+export const CELL = { half: 2.8, end: 4.8, wall: 0.4, height: 3.7 } as const;
 /** A cuántos grados del centro de la cámara no hay paredes de cajones. */
-export const CELL_CLEAR = 4.6;
+export const CELL_CLEAR = 5.8;
 
-/** La viga de cobre de los péndulos y dónde cuelga cada uno (x en el marco de la cámara). */
-export const BEAM = { y: -0.4, z: 3.35 } as const;
+/**
+ * El soporte de los péndulos: en la sala del Índice, unos pasos al oeste de la trampilla que traban (dentro de la
+ * cámara no se podrían tocar antes de abrirla). Mira al norte, hacia el paso.
+ */
+export const BEAM_AT = { lat: -2.8, lon: 18, heading: 180 } as const;
+/** Medio largo de la viga (m); sus dos postes van en las puntas. */
+export const BEAM_HALF = 3;
+/** A cuántos grados de longitud del soporte no hay farolas. */
+export const BEAM_CLEAR = 3.5;
+/** La viga de cobre de los péndulos y dónde cuelga cada uno (x en el marco del soporte). */
+export const BEAM = { y: 0, z: 3.35 } as const;
 /** Lo que mide cada muesca de largo de la vara (m). */
 export const ROD_PER_NOTCH = 0.45;
 export function pendulumX(index: number): number {
@@ -43,7 +53,16 @@ export const CELL_RING: Triple = [0, 2.7, 0];
 /** Dónde están las tres fuentes de la cámara (marco de la cámara). */
 export const CELL_SOURCES = {
   informe: [-2.2, -1.9, 1.25],
-  peticion: [0, -3.0, 1.5],
+  peticion: [0, -(CELL.end - 0.2), 1.5],
   modelo: [2.0, -1.9, 1.2],
-  viga: [-2.45, BEAM.y, 2.4],
 } as const satisfies Record<string, Triple>;
+
+/**
+ * La petición clavada en la pared: a cuánto queda cada capa de su punto, hacia dentro de la cámara, y su grueso.
+ * El sello y lo escrito van por delante de la hoja.
+ */
+export const PETITION = {
+  sheet: { depth: -0.18, thick: 0.02 },
+  ink: { depth: -0.166, thick: 0.01 },
+  seal: { depth: -0.155, thick: 0.03 },
+} as const;

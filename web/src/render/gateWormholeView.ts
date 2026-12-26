@@ -9,8 +9,8 @@ import type { WorldRuntime } from '../worlds/worldRuntime';
 import { createWormholeSphere } from './wormholeSphere';
 
 /** A qué altura sobre el pie del anillo está su centro (m) y lo que mide el hueco (m). */
-const RING_CENTER = 1.75;
-const OPENING = 1.38;
+export const RING_CENTER = 1.75;
+export const OPENING = 1.38;
 
 interface GateEntry {
   gate: Gate;

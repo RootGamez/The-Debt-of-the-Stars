@@ -39,7 +39,7 @@ import { seededRandom } from './noise';
 import { RoomsBuilder } from './archivoRooms';
 import { buildArchivoPuzzles } from './archivoPuzzles';
 import { buildArchivoDepths } from './archivoDepths';
-import { CELL_AT, CELL_CLEAR } from './archivoDepthsShape';
+import { BEAM_AT, BEAM_CLEAR, CELL_AT, CELL_CLEAR } from './archivoDepthsShape';
 import { inCorridor, nearBulkhead, roomAt } from './archivoRoomsShape';
 
 const DEG = Math.PI / 180;
@@ -357,6 +357,7 @@ export class GalleryBuilder {
       if (this.nearestSource(3.2 * side, lon) < 3.5) continue;
       if (nearBulkhead(lon, 1.2)) continue;
       if (Math.abs(lonDelta(lon, CELL_AT.lon)) < CELL_CLEAR) continue;
+      if (Math.abs(lonDelta(lon, BEAM_AT.lon)) < BEAM_CLEAR) continue;
       const room = roomAt(lon);
       if (room.id === 'cajones') {
         this.ceilingLamp(lon, side, room.light, room.glow);

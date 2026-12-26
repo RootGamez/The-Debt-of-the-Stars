@@ -1,6 +1,6 @@
 // La Cisterna del Fondo del Cañón (P4) y la Sala Cerrada con sus péndulos (P3) del Archivo (plan de historia y puzzles
 // físicos, T7; 🟡): la pila de piedra con sus tres marcas y los montones de bloques y tablones; la cámara sellada del
-// pasillo de los cajones, con su viga de cobre, sus tres fuentes y el anillo de su trampilla (una Puerta plegada con
+// pasillo de los cajones, con sus tres fuentes; la viga de los péndulos, fuera, junto al anillo de su trampilla (una Puerta plegada con
 // cerradura). El agua, la barcaza, los bloques y los péndulos se mueven: los dibuja render/archivoDepthsView.ts.
 import type { ARCHIVO_PALETTE, MarkerSpec } from './archivoGallery';
 import { PENDULUMS } from '../../puzzles/pendulums';
@@ -9,11 +9,14 @@ import { DEPTHS } from '../../game/depthsPlay';
 import {
   BASIN,
   BEAM,
+  BEAM_AT,
+  BEAM_HALF,
   CELL,
   CELL_AT,
   CELL_RING,
   CELL_SOURCES,
   CISTERN_AT,
+  PETITION,
   PILE_HOMES,
   TRAPDOOR_AT,
   pendulumX,
@@ -32,6 +35,7 @@ export function buildArchivoDepths(ctx: DepthsContext): void {
   cistern(ctx);
   piles(ctx);
   cell(ctx);
+  pendulumStand(ctx);
   trapdoor(ctx);
 }
 
@@ -102,21 +106,32 @@ function piles({ pieces: v, palette: P, markers, at }: DepthsContext): void {
   }
 }
 
-/** La Sala Cerrada: una cámara sellada con la viga de los péndulos y las tres fuentes del secreto. */
+/** La Sala Cerrada: una cámara sellada con las tres fuentes del secreto. */
 function cell({ pieces: v, palette: P, markers, at }: DepthsContext): void {
   const f = at(CELL_AT.lat, CELL_AT.lon, 90);
   const { half, end, wall, height } = CELL;
   const tall = height;
+  // El suelo de la Galería es curvo: las paredes bajan un poco más para no quedar en el aire en las puntas.
+  const sunk = 0.4;
+  const middle = (tall - sunk) / 2;
   for (const side of [-1, 1]) {
     v.add(
       P.pearlShade,
       box(),
-      f.at([side * (half + wall / 2), 0, tall / 2], undefined, [wall, end * 2 + wall * 2, tall]),
+      f.at([side * (half + wall / 2), 0, middle], undefined, [
+        wall,
+        end * 2 + wall * 2,
+        tall + sunk,
+      ]),
     );
     v.add(
       P.pearlShade,
       box(),
-      f.at([0, side * (end + wall / 2), tall / 2], undefined, [half * 2 + wall * 2, wall, tall]),
+      f.at([0, side * (end + wall / 2), middle], undefined, [
+        half * 2 + wall * 2,
+        wall,
+        tall + sunk,
+      ]),
     );
   }
   v.add(
@@ -124,28 +139,6 @@ function cell({ pieces: v, palette: P, markers, at }: DepthsContext): void {
     box(),
     f.at([0, 0, tall + 0.15], undefined, [half * 2 + wall * 2, end * 2 + wall * 2, 0.3]),
   );
-  // La viga de cobre y el cerrojo, que mantiene la trampilla trabada.
-  v.add(
-    '#B87333',
-    box(),
-    f.at([0, BEAM.y, BEAM.z + 0.1], undefined, [half * 2 - 0.2, 0.14, 0.14]),
-    'metal',
-    {
-      solid: false,
-      vary: 0,
-    },
-  );
-  for (const x of [-half + 0.2, half - 0.2]) {
-    v.add(
-      P.steelDark,
-      box(),
-      f.at([x, BEAM.y, (BEAM.z + 0.1 + tall) / 2], undefined, [0.1, 0.1, tall - BEAM.z - 0.1]),
-      'metal',
-      {
-        solid: false,
-      },
-    );
-  }
   // Una lámpara sola, en una esquina.
   v.add(
     P.light,
@@ -159,7 +152,7 @@ function cell({ pieces: v, palette: P, markers, at }: DepthsContext): void {
     },
   );
   // El atril del informe original: tres láminas de vidrio de pie.
-  const { informe, peticion, modelo, viga } = CELL_SOURCES;
+  const { informe, peticion, modelo } = CELL_SOURCES;
   v.add(P.pearlShade, box(), f.at([informe[0], informe[1], 0.5], undefined, [0.7, 0.5, 1.0]));
   for (let k = 0; k < 3; k++) {
     v.add(
@@ -170,31 +163,7 @@ function cell({ pieces: v, palette: P, markers, at }: DepthsContext): void {
       { glow: 0.5, vary: 0, solid: false },
     );
   }
-  // La petición, clavada en la pared con su sello.
-  v.add(
-    P.paper,
-    box(),
-    f.at([peticion[0], peticion[1] - 0.18, peticion[2]], undefined, [0.9, 0.02, 1.1]),
-    'stone',
-    {
-      solid: false,
-      vary: 0,
-    },
-  );
-  v.add(
-    '#B03A3A',
-    cylinder(0.12, 8),
-    f.at(
-      [peticion[0] + 0.25, peticion[1] - 0.2, peticion[2] - 0.35],
-      [Math.PI / 2, 0, 0],
-      [1, 1, 0.04],
-    ),
-    'metal',
-    {
-      solid: false,
-      vary: 0,
-    },
-  );
+  petitionSheet(v, P, f, peticion);
   // El modelo de la red: una viga pequeña con muchos péndulos diminutos y uno colgado aparte.
   v.add(P.pearlShade, box(), f.at([modelo[0], modelo[1], 0.45], undefined, [0.9, 0.6, 0.9]));
   v.add(
@@ -233,28 +202,12 @@ function cell({ pieces: v, palette: P, markers, at }: DepthsContext): void {
     id: string,
     kind: string,
     p: readonly [number, number, number],
-    props = {},
   ): void => {
-    markers.push({
-      name,
-      frame: f,
-      at: [p[0], p[1], p[2]],
-      props: { clue_id: id, kind, ...props },
-    });
+    markers.push({ name, frame: f, at: [p[0], p[1], p[2]], props: { clue_id: id, kind } });
   };
   point('INT_informe_original', 'archivo.informe_original', 'texto', informe);
   point('INT_peticion', 'archivo.peticion', 'texto', peticion);
   point('INT_modelo_red', 'archivo.modelo_red', 'observacion', modelo);
-  point('INT_viga', DEPTHS.beam, 'observacion', viga);
-  for (let k = 1; k <= PENDULUMS.count; k++) {
-    point(
-      `INT_pendulo_${String(k)}`,
-      DEPTHS.pendulums,
-      'objeto',
-      [pendulumX(k - 1), BEAM.y - 0.45, 1.7],
-      { pendulo: k },
-    );
-  }
   // La puerta de vuelta: el anillo gemelo de la trampilla, en el extremo este de la cámara, mirando adentro.
   ringPieces(v, P, f, CELL_RING, false);
   // Se sale mirando hacia dentro de la cámara: el marco del anillo gira media vuelta respecto al de la cámara.
@@ -265,6 +218,95 @@ function cell({ pieces: v, palette: P, markers, at }: DepthsContext): void {
     at: [CELL_RING[0], -CELL_RING[1], CELL_RING[2]],
     props: { destino: 'PASO_Trampilla' },
   });
+}
+
+/** La petición clavada en la pared: la hoja, sus renglones, las dos firmas y el sello rojo, por delante. */
+function petitionSheet(
+  v: PieceSet,
+  P: typeof ARCHIVO_PALETTE,
+  f: Frame,
+  [x, y, z]: readonly [number, number, number],
+): void {
+  const flat = { solid: false, vary: 0 } as const;
+  const { sheet, ink, seal } = PETITION;
+  v.add(
+    P.paper,
+    box(),
+    f.at([x, y + sheet.depth, z], undefined, [0.9, sheet.thick, 1.1]),
+    'stone',
+    flat,
+  );
+  const line = (dx: number, dz: number, width: number): void => {
+    v.add(
+      P.ink,
+      box(),
+      f.at([x + dx, y + ink.depth, z + dz], undefined, [width, ink.thick, 0.028]),
+      'stone',
+      flat,
+    );
+  };
+  // El título y el texto.
+  line(0, 0.43, 0.46);
+  [0.7, 0.66, 0.72, 0.58, 0.68, 0.4].forEach((width, row) => {
+    line((width - 0.72) / 2, 0.27 - row * 0.085, width);
+  });
+  // Las firmas: el rombo con un punto y el triángulo hacia abajo.
+  v.add(
+    P.ink,
+    box(),
+    f.at([x - 0.24, y + ink.depth, z - 0.36], [0, Math.PI / 4, 0], [0.11, ink.thick, 0.11]),
+    'stone',
+    flat,
+  );
+  v.add(
+    P.paper,
+    box(),
+    f.at([x - 0.24, y + ink.depth + 0.004, z - 0.36], undefined, [0.03, ink.thick, 0.03]),
+    'stone',
+    flat,
+  );
+  v.add(
+    P.ink,
+    cylinder(0.08, 3),
+    f.at([x, y + ink.depth, z - 0.36], [Math.PI / 2, 0, 0], [1, 1, ink.thick]),
+    'stone',
+    flat,
+  );
+  v.add(
+    '#B03A3A',
+    cylinder(0.12, 8),
+    f.at([x + 0.25, y + seal.depth, z - 0.36], [Math.PI / 2, 0, 0], [1, 1, seal.thick]),
+    'metal',
+    flat,
+  );
+}
+
+/** Los cinco péndulos de la viga de cobre, en su soporte junto a la trampilla (el cerrojo que la traba). */
+function pendulumStand({ pieces: v, palette: P, markers, at }: DepthsContext): void {
+  const f = at(BEAM_AT.lat, BEAM_AT.lon, BEAM_AT.heading);
+  const top = BEAM.z + 0.1;
+  v.add('#B87333', box(), f.at([0, BEAM.y, top], undefined, [BEAM_HALF * 2, 0.14, 0.14]), 'metal', {
+    solid: false,
+    vary: 0,
+  });
+  for (const x of [-BEAM_HALF, BEAM_HALF]) {
+    v.add(P.steelDark, box(), f.at([x, BEAM.y, top / 2], undefined, [0.14, 0.14, top]), 'metal');
+    v.add(P.pearlShade, box(), f.at([x, BEAM.y, 0.1], undefined, [0.45, 0.45, 0.2]));
+  }
+  const point = (name: string, at: readonly [number, number, number], props: object): void => {
+    markers.push({ name, frame: f, at: [at[0], at[1], at[2]], props: { ...props } });
+  };
+  point('INT_viga', [BEAM_HALF, BEAM.y - 0.3, 2.3], {
+    clue_id: DEPTHS.beam,
+    kind: 'observacion',
+  });
+  for (let k = 1; k <= PENDULUMS.count; k++) {
+    point(`INT_pendulo_${String(k)}`, [pendulumX(k - 1), BEAM.y - 0.45, 1.7], {
+      clue_id: DEPTHS.pendulums,
+      kind: 'objeto',
+      pendulo: k,
+    });
+  }
 }
 
 /** Un anillo de Puerta plegada: dos postes y un aro, como el del Taller. */

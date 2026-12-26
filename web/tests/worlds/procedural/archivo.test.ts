@@ -19,6 +19,8 @@ import {
   TUBE_MINOR,
   WAVE_HEIGHT,
 } from '../../../src/worlds/procedural/archivoShape';
+import { OPENING, RING_CENTER } from '../../../src/render/gateWormholeView';
+import { PETITION } from '../../../src/worlds/procedural/archivoDepthsShape';
 import { ARCHIVO_SOURCES } from '../../../src/worlds/procedural/archivoGallery';
 import { direction, frameAt, type Triple } from '../../../src/worlds/procedural/kit';
 import { createWorldRuntime, environmentOf } from '../../../src/worlds/worldRuntime';
@@ -93,16 +95,52 @@ describe('the Archivo built in code', () => {
   it('has the hatch of the Sealed Room: a locked ring that leads inside the sealed cell', () => {
     const hatch = runtime.gates.find((g) => g.name === 'PASO_Trampilla');
     const back = runtime.gates.find((g) => g.name === 'PASO_Camara');
-    const beam = runtime.world.markers.interactions.find((i) => i.clueId === 'archivo.viga');
+    const inside = runtime.world.markers.interactions.find(
+      (i) => i.clueId === 'archivo.informe_original',
+    );
 
     expect(hatch).toMatchObject({ target: 'PASO_Camara', lock: 'sala_cerrada' });
     expect(back).toMatchObject({ target: 'PASO_Trampilla' });
     expect(back?.lock).toBeUndefined();
-    expect(back && beam).toBeTruthy();
-    if (!back || !beam) return;
+    expect(back && inside).toBeTruthy();
+    if (!back || !inside) return;
     // Se aparece dentro de la cámara (a menos de lo que mide), no al otro lado de su pared.
     const arrival = gateArrival(back).feet;
-    expect(arrival.distanceTo(beam.object.getWorldPosition(new Vector3()))).toBeLessThan(3.6);
+    expect(arrival.distanceTo(inside.object.getWorldPosition(new Vector3()))).toBeLessThan(5.5);
+  });
+
+  it('keeps the whole wormhole sphere inside the Sealed Room, so it never shows through a wall', () => {
+    const back = runtime.gates.find((g) => g.name === 'PASO_Camara');
+    expect(back).toBeDefined();
+    if (!back) return;
+    const center = back.position.clone().addScaledVector(back.up, RING_CENTER);
+    const side = new Vector3().crossVectors(back.up, back.forward).normalize();
+    for (const way of [back.forward, back.forward.clone().negate(), side, side.clone().negate()]) {
+      const wall = runtime.collision.raycast(center, way, 20);
+      expect(wall ?? 20).toBeGreaterThan(OPENING + 0.2);
+    }
+    expect(runtime.collision.raycast(center, back.up, 20) ?? 20).toBeGreaterThan(OPENING + 0.2);
+  });
+
+  it('hangs the pendulums outside the Sealed Room, next to its hatch', () => {
+    const hatch = runtime.gates.find((g) => g.name === 'PASO_Trampilla');
+    const back = runtime.gates.find((g) => g.name === 'PASO_Camara');
+    const beamParts = runtime.world.markers.interactions.filter(
+      (i) => i.clueId === 'archivo.pendulos' || i.clueId === 'archivo.viga',
+    );
+    expect(beamParts).toHaveLength(6);
+    if (!hatch || !back) return;
+    for (const part of beamParts) {
+      const at = part.object.getWorldPosition(new Vector3());
+      expect(at.distanceTo(gateArrival(hatch).feet)).toBeLessThan(14);
+      expect(at.distanceTo(gateArrival(back).feet)).toBeGreaterThan(30);
+    }
+  });
+
+  it('keeps the petition seal and writing in front of the sheet, where they can be seen', () => {
+    const face = PETITION.sheet.depth + PETITION.sheet.thick / 2;
+    expect(PETITION.seal.depth + PETITION.seal.thick / 2).toBeGreaterThan(face);
+    expect(PETITION.ink.depth + PETITION.ink.thick / 2).toBeGreaterThan(face);
   });
 
   it('wakes you up dry, on the islet of the Borde', () => {

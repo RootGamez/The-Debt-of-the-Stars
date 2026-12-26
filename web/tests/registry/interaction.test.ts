@@ -3,6 +3,7 @@ import { Vector3 } from 'three';
 import {
   insideRadius,
   nearestInteractable,
+  inSight,
   promptLabel,
   verbLabel,
   type Interactable,
@@ -111,5 +112,37 @@ describe('verbLabel', () => {
   it('shows any verb with its key on a computer and capitalised on a touch screen', () => {
     expect(verbLabel('coger', false)).toBe('E · coger');
     expect(verbLabel('coger', true)).toBe('Coger');
+  });
+});
+
+describe('inSight', () => {
+  const wall = (distance: number) => ({
+    raycast: (_o: Vector3, _d: Vector3, max: number) => (distance <= max ? distance : null),
+  });
+
+  it('blocks a source behind a wall', () => {
+    expect(inSight(wall(0.3), eye, new Vector3(0, 0, -1.4))).toBe(false);
+  });
+
+  it('forgives the surface the source itself sits on or inside', () => {
+    expect(inSight(wall(1.2), eye, new Vector3(0, 0, -1.4))).toBe(true);
+  });
+
+  it('sees a source with nothing in between, or at the eyes', () => {
+    expect(inSight({ raycast: () => null }, eye, new Vector3(0, 0, -2))).toBe(true);
+    expect(inSight(wall(0), eye, eye.clone())).toBe(true);
+  });
+
+  it('skips a hidden source and takes the next visible one', () => {
+    const picked = nearestInteractable(
+      eye,
+      forward,
+      [at('hidden', 0, 0, -1), at('seen', 0, 0, -2)],
+      {
+        visible: (position) => position.z < -1.5,
+      },
+    );
+
+    expect(picked?.id).toBe('seen');
   });
 });
