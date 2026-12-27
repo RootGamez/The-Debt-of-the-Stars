@@ -73,29 +73,31 @@
     ]
   },
   "archivo.esfera_taller": {
-    "titulo": "The sphere of the cogwheel",
+    "titulo": "The banded sphere",
     "superficial": [
-      "A small bronze sphere with a cogwheel carved around it.",
+      "A sphere banded in colors, with no ground, and two stone islands floating above it.",
       "It weighs little and tinkles: something turns inside."
     ]
   },
   "archivo.esfera_cicatriz": {
     "titulo": "The bitten sphere",
     "superficial": [
-      "An ember-colored sphere with a piece missing: a clean, round cut, like those in the ground of a world."
+      "An ember-colored sphere full of clean, round cuts, circled by a ring of small stones."
     ]
   },
   "archivo.esfera_archivo": {
-    "titulo": "The sphere of the drop",
-    "superficial": ["A water-colored sphere with a point on top: a drop about to fall."]
+    "titulo": "The sphere of the towers",
+    "superficial": ["A water-blue sphere with white clouds and a few towers rising out of it."]
   },
   "archivo.esfera_umbral": {
-    "titulo": "The sphere of the ring",
-    "superficial": ["A pale sand sphere surrounded by a thin ring: the ring of a Gate."]
+    "titulo": "The sphere of the arch",
+    "superficial": [
+      "A sphere the color of sand at dusk, with a standing stone arch and a bench beside it."
+    ]
   },
   "archivo.esfera_observatorio": {
-    "titulo": "The sphere of the dome",
-    "superficial": ["A pearl half-sphere on a flat base: a dome, like those that watch the sky."]
+    "titulo": "The domed rock",
+    "superficial": ["A long rock with a pearl dome and a telescope, like those that watch the sky."]
   },
   "archivo.planetario": {
     "titulo": "The Orrery",

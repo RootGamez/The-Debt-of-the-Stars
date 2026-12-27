@@ -94,6 +94,8 @@ export function createArchivoRig(options: {
         crank: play.crank,
         slotEvent,
         prismFitted: play.prismFitted,
+        aim:
+          play.actions.verb(ARCHIVO_PLAY.orrery, false) === undefined ? undefined : nearestRail(),
       });
     },
   };

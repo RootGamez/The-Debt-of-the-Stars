@@ -148,11 +148,11 @@
     "mundo": "archivo",
     "tipo": "objeto",
     "ambiente": true,
-    "titulo": "La esfera de la rueda dentada",
+    "titulo": "La esfera de las bandas",
     "borrador": true,
     "superficial": {
       "texto": [
-        "Una esfera pequeña de bronce, con una rueda dentada tallada alrededor.",
+        "Una esfera a bandas de colores, sin suelo, con dos islas de piedra flotando encima.",
         "Pesa poco y tintinea: dentro hay algo que gira."
       ],
       "hechos": []
@@ -167,7 +167,7 @@
     "borrador": true,
     "superficial": {
       "texto": [
-        "Una esfera color brasa a la que le falta un trozo: un corte limpio y redondo, como los del suelo de un mundo."
+        "Una esfera color brasa llena de cortes limpios y redondos, rodeada por un anillo de piedrecitas."
       ],
       "hechos": []
     }
@@ -177,10 +177,10 @@
     "mundo": "archivo",
     "tipo": "objeto",
     "ambiente": true,
-    "titulo": "La esfera de la gota",
+    "titulo": "La esfera de las torres",
     "borrador": true,
     "superficial": {
-      "texto": ["Una esfera color agua, con una punta arriba: una gota a punto de caer."],
+      "texto": ["Una esfera azul como el agua, con nubes blancas y unas torres que asoman."],
       "hechos": []
     }
   },
@@ -189,10 +189,12 @@
     "mundo": "archivo",
     "tipo": "objeto",
     "ambiente": true,
-    "titulo": "La esfera del anillo",
+    "titulo": "La esfera del arco",
     "borrador": true,
     "superficial": {
-      "texto": ["Una esfera de arena clara, rodeada por un anillo fino: el anillo de una Puerta."],
+      "texto": [
+        "Una esfera color arena de atardecer, con un arco de piedra en pie y un banco a su lado."
+      ],
       "hechos": []
     }
   },
@@ -201,11 +203,11 @@
     "mundo": "archivo",
     "tipo": "objeto",
     "ambiente": true,
-    "titulo": "La esfera de la cúpula",
+    "titulo": "La piedra de la cúpula",
     "borrador": true,
     "superficial": {
       "texto": [
-        "Una media esfera de perla sobre una base plana: una cúpula, como las que miran el cielo."
+        "Una piedra alargada con una cúpula de perla y un telescopio, como las que miran el cielo."
       ],
       "hechos": []
     }

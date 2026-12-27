@@ -1,18 +1,15 @@
 // Las piezas de los puzzles del Archivo a la vista (plan de historia y puzzles físicos, T6): las cinco esferas del
-// Planetario (rueda dentada, mordida, gota, anillo y cúpula, cada una con su aspecto), el prisma de la Ranura y el
+// Planetario (miniaturas de sus mundos: orrerySpheres.ts), el prisma de la Ranura y el
 // abanico de luz que abre sobre la tablilla. Dónde está cada pieza lo decide game/archivoPlay.ts. Todo cuelga de las
 // marcas del Archivo (sus ejes son los del suelo de la Galería, Z arriba).
 import {
   BoxGeometry,
   Color,
-  ConeGeometry,
-  CylinderGeometry,
   DoubleSide,
   Group,
   Mesh,
   MeshStandardMaterial,
   OctahedronGeometry,
-  SphereGeometry,
   TorusGeometry,
   Vector3,
   type Object3D,
@@ -20,7 +17,8 @@ import {
 } from 'three';
 import type { PieceWhere } from '../game/archivoPlay';
 import { placeLoose } from './looseObjects';
-import { alignedAngles, ORRERY, type SphereId } from '../puzzles/orrery';
+import { SPHERE_REST, sphereModel } from './orrerySpheres';
+import { alignedAngles, ORRERY } from '../puzzles/orrery';
 import {
   RAIL_MARK_LIFT,
   RAIL_RADII,
@@ -29,11 +27,12 @@ import {
 } from '../worlds/procedural/archivoPuzzlesShape';
 import type { Hands } from './explorerView';
 
-/** Del centro de una esfera (unos 0,28 m de ancho) y del prisma a su base, para apoyarlos (m). */
-const SPHERE_REST = 0.14;
+/** Del centro del prisma a su base, para apoyarlo (m). */
 const PRISM_LIFT = 0.2;
 /** Cuánto se hunde una pieza en reposo bajo su marca (m). */
 const HOME_DROP = 0.35;
+/** Las esferas esperan encima de su pedestal. */
+const SPHERE_HOME_DROP = 0.17;
 
 function material(color: string, emissive = '#000000', opacity = 1): MeshStandardMaterial {
   return new MeshStandardMaterial({
@@ -45,61 +44,6 @@ function material(color: string, emissive = '#000000', opacity = 1): MeshStandar
     transparent: opacity < 1,
     opacity,
   });
-}
-
-/** El modelo de cada esfera (Z arriba, unos 0,28 m de ancho). */
-export function sphereModel(id: SphereId): Group {
-  const group = new Group();
-  const add = (mesh: Mesh): void => {
-    group.add(mesh);
-  };
-  switch (id) {
-    case 'taller': {
-      const brass = material('#B58A3C', '#3A2A0C');
-      add(new Mesh(new TorusGeometry(0.12, 0.028, 8, 20), brass));
-      for (let k = 0; k < 6; k++) {
-        const spoke = new Mesh(new BoxGeometry(0.22, 0.02, 0.02), brass);
-        spoke.rotation.z = (k * Math.PI) / 6;
-        add(spoke);
-      }
-      add(new Mesh(new SphereGeometry(0.035, 8, 6), brass));
-      break;
-    }
-    case 'cicatriz': {
-      add(new Mesh(new SphereGeometry(0.13, 14, 10), material('#C8643C', '#4A1E0C')));
-      const bite = new Mesh(new SphereGeometry(0.075, 10, 8), material('#2A2430'));
-      bite.position.set(0.1, 0, 0.07);
-      add(bite);
-      break;
-    }
-    case 'archivo': {
-      const teal = material('#4F9AA8', '#12383E');
-      add(new Mesh(new SphereGeometry(0.1, 12, 10), teal));
-      const tip = new Mesh(new ConeGeometry(0.075, 0.16, 10), teal);
-      tip.rotation.x = Math.PI / 2;
-      tip.position.z = 0.15;
-      add(tip);
-      break;
-    }
-    case 'umbral': {
-      const sand = material('#D8B070', '#3A2A10');
-      add(new Mesh(new TorusGeometry(0.12, 0.03, 8, 20), sand));
-      add(new Mesh(new SphereGeometry(0.045, 8, 6), sand));
-      break;
-    }
-    case 'observatorio': {
-      const pearl = material('#DCDFE2', '#202428');
-      const dome = new Mesh(new SphereGeometry(0.13, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), pearl);
-      dome.rotation.x = Math.PI / 2;
-      add(dome);
-      const base = new Mesh(new CylinderGeometry(0.13, 0.13, 0.03, 14), pearl);
-      base.rotation.x = Math.PI / 2;
-      base.position.z = -0.015;
-      add(base);
-      break;
-    }
-  }
-  return group;
 }
 
 function prismModel(): Group {
@@ -127,6 +71,8 @@ export interface ArchivoShown {
   crank: number;
   slotEvent: boolean;
   prismFitted: boolean;
+  /** El riel (1–6) en el que actuaría ahora la mesa, para marcarlo. */
+  aim: number | undefined;
 }
 
 export interface ArchivoPuzzlesView {
@@ -165,6 +111,10 @@ export function createArchivoPuzzlesView(
   fan.visible = false;
   anchors.stand.add(fan);
 
+  // La marca de la ranura en la que caerá (o de la que saldrá) la esfera.
+  const aimRing = new Mesh(new TorusGeometry(0.21, 0.018, 6, 28), material('#BFFFE0', '#60E0A8'));
+  aimRing.visible = false;
+
   const startAngles = [1, 2, 3, 4, 5, 6].map(railAngle);
   const from = new Vector3();
   const to = new Vector3();
@@ -186,7 +136,12 @@ export function createArchivoPuzzlesView(
           hands.hold(object);
         } else if (where === 'home') {
           const home = anchors.homes[id];
-          if (home) place(object, home, new Vector3(0, 0, -HOME_DROP));
+          if (home)
+            place(
+              object,
+              home,
+              new Vector3(0, 0, id === 'prisma' ? -HOME_DROP : -SPHERE_HOME_DROP),
+            );
           object.visible = home !== undefined;
         } else if (where === 'stand') {
           place(object, anchors.stand, new Vector3(0, 0, -0.26));
@@ -218,6 +173,12 @@ export function createArchivoPuzzlesView(
           object.visible = true;
           object.rotateZ(a);
         }
+      }
+      const aimed = shown.aim === undefined ? undefined : anchors.rails[shown.aim - 1];
+      aimRing.visible = aimed !== undefined;
+      if (aimed) {
+        if (aimRing.parent !== aimed) aimed.add(aimRing);
+        aimRing.position.set(0, 0, 0.04 - RAIL_MARK_LIFT);
       }
       const showFan = shown.prismFitted && shown.slotEvent && anchors.tablet !== undefined;
       fan.visible = showFan;

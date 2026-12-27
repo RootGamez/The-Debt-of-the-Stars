@@ -55,16 +55,16 @@ function orrery({ pieces: v, palette: P, markers, at }: PuzzlesContext): void {
   );
   for (const [index, radius] of RAIL_RADII.entries()) {
     const rail = index + 1;
-    v.add(P.gold, torus(radius, 0.025, 36, 4), f.at([0, 0, ORRERY_TOP + 0.01]), 'metal', {
-      solid: false,
-    });
+    // El toro del kit nace de pie: se gira para acostarlo sobre la mesa.
+    const flat = f.at([0, 0, ORRERY_TOP + 0.01], [Math.PI / 2, 0, 0]);
+    v.add(P.gold, torus(radius, 0.025, 36, 4), flat, 'metal', { solid: false });
     const a = railAngle(rail) * DEG;
     const x = Math.cos(a) * radius;
     const y = Math.sin(a) * radius;
     const empty = rail === ORRERY.emptyRail;
     v.add(
       empty ? P.ink : P.goldLight,
-      cylinder(0.11, 10),
+      cylinder(0.16, 12),
       f.at([x, y, ORRERY_TOP + 0.02], undefined, [1, 1, 0.04]),
       'metal',
       { solid: false, vary: 0 },

@@ -15,7 +15,7 @@ export function railAngle(rail: number): number {
 /** Cuánto sube la marca de interacción sobre la ranura. */
 export const RAIL_MARK_LIFT = 0.3;
 /** Lo que se hunde la esfera en su ranura bajo su marca. */
-export const SPHERE_LIFT = 0.12;
+export const SPHERE_LIFT = 0.18;
 
 export interface SphereHome {
   lat: number;
